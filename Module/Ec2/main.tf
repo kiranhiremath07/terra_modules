@@ -8,7 +8,7 @@
   }
   
   filter {
-    name="virtulization-type"
+    name="virtualization-type"
     values=["hvm"]
   }
 }
@@ -18,8 +18,18 @@
     count = var.instance_count
     ami=data.aws_ami.ubuntu.id
     instance_type = var.instance_type
-    key_name = var.key_name
+    key_name = var.pem_key
     tags={
         Name=var.ec2_name
     }
  }
+
+#  resource "aws_instance" "terraform" {
+#  // count = var.instance_count
+#   ami = "ami-019715e0d74f695be"
+#   instance_type = var.instance_type
+#   key_name = var.pem_key
+#   tags = {
+#     name = var.ec2_name
+#   }
+# }
